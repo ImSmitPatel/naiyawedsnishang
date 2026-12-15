@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
+import MusicButton from './MusicButton.jsx'
 import { CardArt } from './Ornaments.jsx'
 
-/** Top bar: monogram (back to the cover) and language switcher. */
-export default function Navbar({ t, language, slug, onLanguageChange }) {
+/** Top bar: monogram (back to the cover) music button and language switcher. */
+export default function Navbar({ t, language, slug, music, onLanguageChange }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -19,7 +20,10 @@ export default function Navbar({ t, language, slug, onLanguageChange }) {
         <a href="#top" className={`text-gold transition-opacity ${scrolled ? '' : 'pointer-events-none opacity-0'}`} tabIndex={scrolled ? 0 : -1}>
           <CardArt name="monogram" label={t.couple.monogram} className="h-11" />
         </a>
-        <LanguageSwitcher t={t} language={language} slug={slug} onLanguageChange={onLanguageChange} />
+        <div className="flex items-center gap-2">
+          <MusicButton t={t} playing={music.playing} onToggle={music.toggle} />
+          <LanguageSwitcher t={t} language={language} slug={slug} onLanguageChange={onLanguageChange} />
+        </div>
       </div>
     </header>
   )

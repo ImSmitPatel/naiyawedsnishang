@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
 import { WEDDING_DAY } from '../data/wedding.js'
 import { dateParts } from '../utils/dateUtils.js'
 import { IS_PDF } from '../utils/isPdf.js'
 import CoupleNames from './CoupleNames.jsx'
 import LotusPond from './LotusPond.jsx'
 import TailWag from './TailWag.jsx'
-import { CardArt, FallingFeathers, PeacockFan } from './Ornaments.jsx'
+import { CardArt, FallingFeathers, FeatherEye, PeacockFan } from './Ornaments.jsx'
 
 // How long the pond needs to clear once it is tapped.
 const POND_LEAVES_MS = 2600
@@ -57,8 +56,9 @@ export default function Hero({ t, language }) {
         <p className="hero-date">
           {weekday}, {day} {month} {year}
         </p>
-        <a href="#invitation" className="inline-flex min-h-11 items-center gap-2 text-gold hover:text-white">
-          {t.hero.scroll} <ChevronDown className="scroll-cue" size={20} aria-hidden="true" />
+        <a href="#invitation" className="scroll-cue">
+          {t.hero.scroll}
+          <span className="scroll-line" aria-hidden="true"><FeatherEye /></span>
         </a>
       </div>
       {scene !== 'open' && <LotusPond label={t.hero.tap} leaving={scene === 'opening'} target={emblem} onOpen={openCover} />}

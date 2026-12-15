@@ -38,7 +38,7 @@
   .hero {
     --names: min(80vw, 34rem, 42svh);
     --names-ratio: .73;
-    --fan: min(100vw - 1.75rem, 54rem, max(17rem, (100svh - 16.5rem - var(--names) * var(--names-ratio)) / .64));
+    --fan: min(100vw - 1.75rem, 54rem, max(17rem, (100svh - 17.75rem - var(--names) * var(--names-ratio)) / .64));
     position: relative; overflow: hidden; min-height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 5.25rem 1.5rem 1.75rem; text-align: center; color: #fff;
@@ -65,7 +65,13 @@
   .peacock-fan { display: block; overflow: visible; --eye-outer: #086a70; }
   .hero-monogram, .wedding-monogram { position: absolute; left: 50%; top: 78.1%; width: 27%; transform: translate(-50%, -50%); }
   .hero-text { position: relative; margin-top: 1rem; }
-  .hero-text > a { margin-top: 1.75rem; }
+  /* "Scroll": a feather eye glides down a golden thread, again and again. */
+  .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: .35rem; margin-top: 1.1rem; padding-inline: 1.5rem; color: var(--color-gold); line-height: 1.3; -webkit-tap-highlight-color: transparent; }
+  .scroll-cue:hover { color: #fff; }
+  .scroll-line { position: relative; width: 1.5rem; height: 3.25rem; }
+  .scroll-line::before { content: ""; position: absolute; inset: 0 auto 0 calc(50% - .5px); width: 1px; background: linear-gradient(transparent, var(--color-gold) 35%, transparent); opacity: .7; }
+  .scroll-line svg { position: absolute; left: calc(50% - .56rem); top: calc(50% - .7rem); height: 1.4rem; rotate: 180deg; }
+  @media (max-height: 640px) { .scroll-cue { margin-top: .4rem; gap: 0; } .scroll-line { height: 2.4rem; } }
   .couple-names { color: var(--color-gold); }
   .couple-names svg { display: block; width: 100%; height: auto; fill: currentColor; }
   .couple-names .names-weds { fill: #fff; }
@@ -118,7 +124,7 @@
       animation: write 1.9s ease-in-out 2.1s backwards;
     }
   }
-  .scroll-cue { animation: nudge 2s ease-in-out 5.2s 3; }
+  .scroll-line svg { animation: glide 2.2s cubic-bezier(.5, .1, .4, 1) infinite; }
 
   .toran { display: block; width: 100vw; height: 36px; margin-inline: calc(50% - 50vw); }
 
@@ -248,6 +254,7 @@
   62% { transform: translate(calc(-50% - var(--sway) * .5), 74svh) rotate(calc(var(--r) * .65)); animation-timing-function: ease-in; }
   100% { transform: translate(calc(-50% + var(--sway) * .4), calc(112svh + 12rem)) rotate(var(--r)); }
 }
+@keyframes glide { 0% { opacity: 0; transform: translateY(1.2rem); } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-1.2rem); } }
 @keyframes shed {
   0% { opacity: 0; transform: rotate(var(--a)); }
   3% { opacity: 1; transform: rotate(var(--a)); animation-timing-function: ease-out; }
@@ -278,7 +285,6 @@
 @keyframes breathe { 50% { opacity: .45; } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
-@keyframes nudge { 50% { transform: translateY(5px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

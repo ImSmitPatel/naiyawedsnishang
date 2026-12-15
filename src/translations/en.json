@@ -3,10 +3,10 @@
     "title": "Naiya Weds Nishang | Wedding Invitation",
     "description": "You are warmly invited to the wedding of Naiya and Nishang on Thursday, 11 February 2027 at Prakruti Party Plot, Himmatnagar."
   },
-  "nav": { "language": "Choose language" },
+  "nav": { "language": "Choose language", "musicOn": "Play music", "musicOff": "Mute music" },
   "couple": { "bride": "Naiya", "weds": "weds", "groom": "Nishang", "monogram": "N and N wedding monogram" },
   "hero": {
-    "tap": "Tap to open", "scroll": "Open the invitation"
+    "tap": "Tap to open", "scroll": "Scroll"
   },
   "invitation": {
     "invocations": ["Shri Ganeshay Namah", "Shri Umiya Matay Namah"],

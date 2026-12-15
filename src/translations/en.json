@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "title": "Naiya Weds Nishang | Wedding Invitation",
+    "description": "You are warmly invited to the wedding of Naiya and Nishang on Thursday, 11 February 2027 at Prakruti Party Plot, Himmatnagar."
+  },
+  "nav": { "language": "Choose language" },
+  "couple": { "bride": "Naiya", "weds": "weds", "groom": "Nishang", "monogram": "N and N wedding monogram" },
+  "hero": {
+    "tap": "Tap to open", "scroll": "Open the invitation"
+  },
+  "invitation": {
+    "invocations": ["Shri Ganeshay Namah", "Shri Umiya Matay Namah"],
+    "ganesh": "Lord Ganesh",
+    "umiya": "Umiya Mata",
+    "heading": "Vivah Sanskar",
+    "greeting": "Dear {name},",
+    "greetingFallback": "Dear Guest,",
+    "opening": "By the boundless grace of Parmatma",
+    "brideLineage": [
+      "granddaughter of Smt. Amrutben and Shri Jayantibhai Ratibhai Makani",
+      "daughter of Smt. Shilpaben and Shri Manishbhai Jayantibhai Makani"
+    ],
+    "brideName": "Naiya",
+    "joins": "weds",
+    "groomName": "Nishang",
+    "groomLineage": [
+      "son of Smt. Jyotiben and Shri Nareshbhai Babubhai Parasiya",
+      "residents of Jagmer Kampa (Kharghar)"
+    ],
+    "date": "on the auspicious day of Thursday, 11 February 2027.",
+    "closing": "On this joyous occasion, please come with your family to bless the newlyweds and add to the grace of the celebration."
+  },
+  "events": {
+    "heading": "Pre-Wedding Celebrations",
+    "intro": "Three days of rituals, music and togetherness before the wedding.",
+    "samvat": "Samvat 2083",
+    "venueLabel": "Venue",
+    "names": {
+      "ganeshSthapana": "Ganesh Sthapana",
+      "mandvaMuhurat": "Mandva Muhurat",
+      "carnival": "Carnival",
+      "mameraAagman": "Mamera Aagman",
+      "niyaniDaanBhet": "Niyani Daan Bhet",
+      "mameraUtsav": "Mamera Utsav",
+      "bhojanSamarambh": "Bhojan Samarambh",
+      "fuleku": "Fuleku",
+      "jaanAagman": "Jaan Aagman",
+      "hastmelap": "Hastmelap"
+    },
+    "tithi": {
+      "2027-02-08": "Maha Sud 2",
+      "2027-02-09": "Maha Sud 3",
+      "2027-02-10": "Maha Sud 4",
+      "2027-02-11": "Maha Sud 5"
+    }
+  },
+  "dates": {
+    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "february": "February"
+  },
+  "wedding": {
+    "eyebrow": "The Wedding Day",
+    "scheduleLabel": "Wedding day schedule"
+  },
+  "venues": {
+    "heading": "Venues & Directions",
+    "intro": "The celebrations take place at three separate party plots, all next to each other.",
+    "names": {
+      "home": "Bungalow 74, Atri Residency",
+      "varniraj": "Varniraj Party Plot",
+      "naiya": "Naiya Party Plot",
+      "prakruti": "Prakruti Party Plot, Himmatnagar"
+    },
+    "directions": "Get directions",
+    "directionsTo": "Get directions to {venue} in Google Maps (opens in a new tab)",
+    "pending": "Map location will be shared soon",
+    "mapHeading": "Find us on the map",
+    "mapTitle": "Google Map showing Naiya Party Plot, next to the other two venues"
+  },
+  "family": {
+    "heading": "With Love & Blessings",
+    "blessings": {
+      "title": "Aashirwad",
+      "subtitle": "Blessings",
+      "names": [
+        "Late Ratibhai Meghjibhai Makani",
+        "Late Devkiben Ratibhai Makani",
+        "Shri Jayantibhai Ratibhai Makani",
+        "Smt. Amrutben Jayantibhai Makani"
+      ]
+    },
+    "hosts": {
+      "title": "Nimantrak",
+      "subtitle": "Hosts",
+      "groups": [
+        ["Shri Manishbhai Jayantibhai Makani", "Smt. Shilpaben Manishbhai Makani", "Havan"],
+        ["Shri Hiteshbhai Jayantibhai Makani", "Smt. Sushilaben Hiteshbhai Makani", "Saiyam", "Sanskar"]
+      ]
+    },
+    "mameru": {
+      "title": "Rudu Mameru Shobhavshe",
+      "subtitle": "Gracing the Mameru",
+      "lines": [
+        "Nanashri Late Vadilal Khimjibhai Ramjiyani and Nanima G. Sw. Savitaben, residents of Thavad-Lat",
+        "Shri Miteshmama – Smt. Nilammami – Dhyan – Purv",
+        "Narannana – Jayanani"
+      ],
+      "groups": [
+        ["Ashwinmama – Renukamami", "Mili"],
+        ["Prafulmama – Manishamami", "Yash – Gargi"]
+      ]
+    },
+    "niyani": {
+      "title": "Niyana Aashirwad",
+      "subtitle": "Blessings from the daughters of the family",
+      "pairs": [
+        ["Shri Mathurbhai Chhaganbhai Chhabhaiya", "Smt. Jyotsnaben Mathurbhai Chhabhaiya"],
+        ["Late Shantilal Naranbhai Bhagat", "G. Sw. Lilaben Shantilal Bhagat"],
+        ["Shri Manojbhai Naranbhai Thakrani", "Smt. Prakrutiben Manojbhai Thakrani"]
+      ],
+      "closing": "Ninankumar – Aayushiben"
+    },
+    "affection": {
+      "title": "Snehadhin",
+      "subtitle": "With affection",
+      "pairs": [
+        ["Shri Karamshibhai Dhanjibhai Makani", "Smt. Maniben Karamshibhai Makani"],
+        ["Late Manibhai Dhanjibhai Makani", "Late Laxmiben Manibhai Makani"],
+        ["Shri Kantibhai Dhanjibhai Makani", "Smt. Sitaben Kantibhai Makani"],
+        ["Late Mohanbhai Dhanjibhai Makani", "G. Sw. Lilaben Mohanbhai Makani"],
+        ["Shri Babubhai Devshibhai Makani", "Smt. Narmadaben Babubhai Makani"],
+        ["Late Sureshbhai Dhanjibhai Makani", "G. Sw. Tulsiben Sureshbhai Makani"]
+      ]
+    },
+    "welcome": {
+      "title": "Aavkarva Aatur",
+      "subtitle": "Eager to welcome you",
+      "pairs": [
+        ["Shri Satishbhai Karamshibhai Makani", "Smt. Manjulaben Satishbhai Makani"],
+        ["Shri Paragbhai Manibhai Makani", "Smt. Hansaben Paragbhai Makani"],
+        ["Shri Mukeshbhai Mohanbhai Makani", "Smt. Vilasben Mukeshbhai Makani"],
+        ["Shri Shaileshbhai Babubhai Makani", "Smt. Dakshaben Shaileshbhai Makani"],
+        ["Shri Dipeshbhai Babubhai Makani", "Smt. Himaben Dipeshbhai Makani"],
+        ["Shri Miteshbhai Sureshbhai Makani", "Smt. Dipaben Miteshbhai Makani"],
+        ["Shri Mayankbhai Kantibhai Makani", "Smt. Varshaben Mayankbhai Makani"]
+      ]
+    }
+  },
+  "footer": { "message": "We look forward to welcoming you.", "date": "11 February 2027" }
+}

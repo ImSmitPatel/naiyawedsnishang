@@ -50,8 +50,9 @@ It needs Google Chrome (set `CHROME_PATH` if it is not in the usual macOS place)
 | Pond water and sunlight; how the plants are spread | `src/utils/pondWater.js`; `src/utils/pondLayout.js` |
 | Background music | `src/assets/music/background.mp3` (loops; volume in `src/utils/useMusic.js`) |
 | Link-preview image and icons | `public/` |
+| Link-preview message, per language | `meta.preview` in `src/translations/` |
 
-If a date, time or venue changes, also check the text in `index.html`, the `meta`,
+If a date, time or venue changes, also check the `noscript` text in `index.html`, the `meta`,
 `invitation.date` and `footer` entries in both translation files,
 and `public/link-preview.jpg`.
 

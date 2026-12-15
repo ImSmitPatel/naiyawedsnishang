@@ -1,4 +1,10 @@
 {
   "framework": "vite",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/gu", "destination": "/gu.html" },
+    { "source": "/gu/(.*)", "destination": "/gu.html" },
+    { "source": "/(s|d)/gu", "destination": "/gu.html" },
+    { "source": "/(s|d)/gu/(.*)", "destination": "/gu.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

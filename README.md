@@ -52,7 +52,7 @@ It needs Google Chrome (set `CHROME_PATH` if it is not in the usual macOS place)
 
 If a date, time or venue changes, also check the text in `index.html`, the `meta`,
 `invitation.date` and `footer` entries in both translation files,
-and `public/og-image.jpg`.
+and `public/link-preview.jpg`.
 
 While a venue's `mapUrl` is `null`, guests see "Map location will be shared soon".
 

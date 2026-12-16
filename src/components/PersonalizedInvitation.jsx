@@ -5,13 +5,14 @@ function Lines({ items }) {
   return items.map((line) => <p key={line}>{line}</p>)
 }
 
-export default function PersonalizedInvitation({ t, language, guestName }) {
+/** `first`: straight after the cover, under the hanging toran. Otherwise it follows the blessings, which share its background. */
+export default function PersonalizedInvitation({ t, language, guestName, first }) {
   const c = t.invitation
   const greeting = guestName ? c.greeting.replace('{name}', () => guestName) : c.greetingFallback
   return (
     <section id="invitation" aria-labelledby="invitation-title" className="section bg-mist pt-0!">
-      <Toran />
-      <div className="wrap pt-14 md:pt-20">
+      {first && <Toran />}
+      <div className={`wrap ${first ? 'pt-14 md:pt-20' : ''}`}>
         <article className="invite-card reveal">
           <div className="mb-8 flex items-end justify-center gap-10 text-peacock md:justify-between md:gap-4">
             <figure className="text-center">

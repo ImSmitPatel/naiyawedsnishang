@@ -13,6 +13,7 @@ const FILES = { en: 'Naiya-Nishang-Detailed-English.pdf', gu: 'Naiya-Nishang-Det
 // An A4 page at the print scale below, in CSS pixels.
 const PAGE = { width: 934, height: 1318 }
 const SCALE = 0.85
+const MAP_HEIGHT = 330
 
 const CSS = `
 @page { margin: 0 }
@@ -41,9 +42,12 @@ main > section > .wrap { width: 100%; padding-top: 0 !important }
 .stop { padding-top: 2rem !important }
 .stop-picture { width: 6.25rem !important; height: 6.25rem; box-shadow: 0 0 0 5px var(--color-beige) !important }
 .ceremony-ganesh { height: 4.5rem !important }
-#family { justify-content: flex-start !important; padding-top: 44px !important; padding-bottom: 20px !important }
-#family header { margin-bottom: 26px !important }
-#family .space-y-14 > * { margin-block: 0 22px !important }
+#family header { margin-bottom: 40px !important }
+#family .space-y-14 > * { margin-block: 0 34px !important }
+#family-more .space-y-14 > * { margin-block: 0 30px !important }
+#venues .wrap > header { margin-bottom: 28px !important }
+#venues .venue-card { padding-block: 1.5rem !important }
+#venues .reveal:has(> a) { margin-top: 32px !important }
 .card-art { background: none !important; -webkit-mask: none !important; mask: none !important }
 .card-art svg { width: 100%; height: 100%; display: block }`
 
@@ -60,15 +64,10 @@ async function layOut({ css, map, box, pageHeight }) {
   days.querySelector('.journey-day:last-child').remove()
   lastDay.querySelectorAll('.wrap > header, .journey-day:not(:last-child)').forEach((e) => e.remove())
 
-  // The family names continue on a second page, which also carries the footer.
-  const first = document.querySelector('#family')
-  const second = first.cloneNode(true)
-  first.after(second)
-  first.querySelectorAll('.space-y-14 > :nth-child(n+6)').forEach((e) => e.remove())
-  second.querySelectorAll('.space-y-14 > :nth-child(-n+5), header').forEach((e) => e.remove())
-  second.style.setProperty('justify-content', 'center', 'important')
-  second.style.breakAfter = 'auto'
-  second.style.setProperty('height', `${pageHeight - document.querySelector('footer').offsetHeight}px`, 'important')
+  // The venues come last and share their page with the footer.
+  const venues = document.querySelector('#venues')
+  venues.style.breakAfter = 'auto'
+  venues.style.setProperty('height', `${pageHeight - document.querySelector('footer').offsetHeight}px`, 'important')
 
   const shot = new Image()
   shot.src = `data:image/png;base64,${map}`
@@ -81,6 +80,7 @@ async function layOut({ css, map, box, pageHeight }) {
   link.href = 'https://www.google.com/maps/search/?api=1&query=Naiya+Party+Plot+Himatnagar'
   link.className = frame.className
   link.style.overflow = 'hidden'
+  link.style.height = frame.style.height
   link.innerHTML = `<img style="width:100%;height:100%;object-fit:cover;display:block" src="${canvas.toDataURL('image/jpeg', 0.9)}">`
   frame.replaceWith(link)
 
@@ -160,6 +160,8 @@ try {
       document.querySelector('#root > header').style.display = 'none'
       document.querySelector('#venues').style.paddingInline = '56px'
       const map = document.querySelector('#venues iframe')
+      // Short enough for the venues and the footer to share the last page.
+      map.style.height = '${MAP_HEIGHT}px'
       map.scrollIntoView({ block: 'center', behavior: 'instant' })
       await new Promise((r) => setTimeout(r, 7000))
       const b = map.getBoundingClientRect()

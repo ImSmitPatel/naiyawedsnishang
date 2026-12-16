@@ -1,5 +1,4 @@
-import { IS_PDF } from '../utils/isPdf.js'
-import { SectionHeading } from './Ornaments.jsx'
+import { SectionHeading, Toran } from './Ornaments.jsx'
 
 const SHLOK = ['वक्रतुंड महाकाय सूर्यकोटी समप्रभः।', 'निर्विघ्नं कुरूमे देव सर्वकार्येषु सर्वदा॥']
 
@@ -33,29 +32,36 @@ const Columns = ({ groups }) => (
   </div>
 )
 
-/** Shown only in the PDF, which is the detailed version. */
-function ExtendedFamily({ f }) {
+/** The wider family, shown only in the PDF (the detailed version), on a page of its own near the end. */
+export function ExtendedFamilySection({ t }) {
+  const f = t.family
   return (
-    <>
-      <Group data={f.mameru}>
-        <Names names={f.mameru.lines} />
-        <div className="mt-5"><Columns groups={f.mameru.groups} /></div>
-      </Group>
-      <Group data={f.niyani}>
-        <Pairs pairs={f.niyani.pairs} />
-        <p className="mt-3">{f.niyani.closing}</p>
-      </Group>
-      <Group data={f.affection}><Pairs pairs={f.affection.pairs} /></Group>
-      <Group data={f.welcome}><Pairs pairs={f.welcome.pairs} /></Group>
-    </>
+    <section id="family-more" aria-label={f.heading} className="section bg-mist">
+      <div className="wrap">
+        <div className="mx-auto max-w-4xl space-y-14 text-center">
+          <Group data={f.mameru}>
+            <Names names={f.mameru.lines} />
+            <div className="mt-5"><Columns groups={f.mameru.groups} /></div>
+          </Group>
+          <Group data={f.niyani}>
+            <Pairs pairs={f.niyani.pairs} />
+            <p className="mt-3">{f.niyani.closing}</p>
+          </Group>
+          <Group data={f.affection}><Pairs pairs={f.affection.pairs} /></Group>
+          <Group data={f.welcome}><Pairs pairs={f.welcome.pairs} /></Group>
+        </div>
+      </div>
+    </section>
   )
 }
 
-export default function FamilySection({ t }) {
+/** `first`: straight after the cover, under the hanging toran. */
+export default function FamilySection({ t, first }) {
   const f = t.family
   return (
-    <section id="family" aria-labelledby="family-title" className="section bg-mist">
-      <div className="wrap">
+    <section id="family" aria-labelledby="family-title" className={`section bg-mist ${first ? 'pt-0!' : ''}`}>
+      {first && <Toran />}
+      <div className={`wrap ${first ? 'pt-14 md:pt-20' : ''}`}>
         <SectionHeading id="family-title">{f.heading}</SectionHeading>
         <div className="mx-auto max-w-4xl space-y-14 text-center">
           <p lang="sa" className="reveal font-sanskrit text-xl leading-relaxed text-peacock md:text-2xl">
@@ -63,7 +69,6 @@ export default function FamilySection({ t }) {
           </p>
           <Group data={f.blessings}><Names names={f.blessings.names} /></Group>
           <Group data={f.hosts} className="family-hosts"><Columns groups={f.hosts.groups} /></Group>
-          {IS_PDF && <ExtendedFamily f={f} />}
         </div>
       </div>
     </section>

@@ -17,7 +17,7 @@ export default function Footer({ t }) {
       <div ref={text} className="footer-text">
         <CardArt name="monogram" label={t.couple.monogram} className="mx-auto h-28 text-gold" />
         <p className="mt-6 text-2xl text-gold">{t.footer.message}</p>
-        <p className="mt-1">{t.couple.bride} {t.couple.weds} {t.couple.groom}{IS_PDF ? ', ' : <br />}{t.footer.date}</p>
+        <p className="mt-1">{t.couple.bride} {t.couple.weds} {t.couple.groom}<br />{t.footer.date}</p>
       </div>
     </footer>
   )

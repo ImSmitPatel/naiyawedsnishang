@@ -57,7 +57,7 @@ export default function Hero({ t, language }) {
         <p className="hero-date">
           {weekday}, {day} {month} {year}
         </p>
-        <a href="#invitation" className="scroll-cue">
+        <a href="#family" className="scroll-cue">
           {t.hero.scroll}
           <span className="scroll-line" aria-hidden="true"><FeatherEye /></span>
         </a>

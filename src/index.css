@@ -84,7 +84,9 @@
   .is-closed .hero-emblem, .is-closed .hero-text { visibility: hidden; }
 
   /* Scene 1: the lotus pond (its water and plants, .pond-scene, also fill the footer). */
-  .pond { position: absolute; inset: 0; z-index: 2; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* No scrolling until the pond has opened and gone. The gutter keeps the page from shifting when the scrollbar returns. */
+  html:has(.hero > .pond) { overflow: hidden; scrollbar-gutter: stable; }
+  .pond { touch-action: pinch-zoom; position: absolute; inset: 0; z-index: 2; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .hero > .pond { z-index: 2; }
   .pond-scene { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 80% 10%, #087F83, #064E57 60%, #053F47); }
   .pond-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

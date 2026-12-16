@@ -19,10 +19,11 @@ export default function Hero({ t, language }) {
   const fan = useRef(null)
   const { day, month, year, weekday } = dateParts(WEDDING_DAY.date, language, t)
 
-  // Guests who scroll past without tapping find the names when they come back up.
+  // The page is held still while the pond shows (index.css). Anyone already further down, for example
+  // after a refresh, must not be stuck there: skip the pond.
   useEffect(() => {
     if (scene !== 'pond') return
-    const onScroll = () => window.scrollY > 80 && setScene('opening')
+    const onScroll = () => window.scrollY > 80 && setScene('open')
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)

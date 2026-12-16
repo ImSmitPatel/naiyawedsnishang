@@ -1,3 +1,4 @@
+import track from '../assets/music/background.mp3'
 import EventTimeline from '../components/EventTimeline.jsx'
 import FamilySection, { ExtendedFamilySection } from '../components/FamilySection.jsx'
 import Footer from '../components/Footer.jsx'
@@ -10,7 +11,7 @@ import { IS_PDF } from '../utils/isPdf.js'
 import { useMusic } from '../utils/useMusic.js'
 
 export default function InvitationPage({ t, language, slug, guestName, onLanguageChange }) {
-  const music = useMusic()
+  const music = useMusic(track)
   return (
     <>
       <Navbar t={t} language={language} slug={slug} music={music} onLanguageChange={onLanguageChange} />

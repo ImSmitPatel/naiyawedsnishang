@@ -1,11 +1,12 @@
 {
   "meta": {
     "title": "Naiya & Nishang | Wedding Reception",
-    "description": "Naiya and Nishang invite you to celebrate their wedding reception on Friday, 12 February 2027 at 7 o'clock in the evening at Prakruti Party Plot, Himmatnagar, Gujarat.",
-    "preview": "Naiya and Nishang invite you to celebrate their wedding reception. Friday, 12 February 2027, 7 o'clock in the evening, Prakruti Party Plot, Himmatnagar."
+    "description": "Naiya and Nishang invite you to celebrate their wedding reception on Friday, 12 February 2027 6:30 PM onwards at Prakruti Party Plot, Himmatnagar, Gujarat.",
+    "preview": "Naiya and Nishang invite you to celebrate their wedding reception. Friday, 12 February 2027, 6:30 PM onwards, Prakruti Party Plot, Himmatnagar."
   },
   "nav": { "language": "Choose language", "musicOn": "Play music", "musicOff": "Mute music" },
   "couple": { "bride": "Naiya", "and": "and", "groom": "Nishang", "monogram": "N and N monogram" },
+  "ganesh": "Lord Ganesh",
   "cover": { "label": "Animated invitation", "tap": "Tap to open", "scroll": "View invitation" },
   "invite": {
     "greeting": "Dear {name},",
@@ -15,11 +16,52 @@
     "event": "Wedding Reception",
     "eventName": "Wedding Reception",
     "after": "",
-    "time": "at 7 o'clock in the evening",
+    "time": "6:30 PM onwards",
     "venue": "Prakruti Party Plot",
     "city": "Himmatnagar, Gujarat",
-    "directions": "Get directions",
     "replay": "Replay animation"
+  },
+  "still": {
+    "opening": "With immense joy, we are pleased to inform you that,",
+    "bride": "Daughter of Mrs. Shilpa and Mr. Manish Patel",
+    "groom": "Son of Mrs. Jyoti and Mr. Naresh Patel",
+    "journey": "are beginning their new journey together.",
+    "request": "On the auspicious occasion of their wedding, we cordially invite you to grace the Reception Ceremony with your presence and bless the couple.",
+    "timeLabel": "Time",
+    "venueLabel": "Venue",
+    "location": "Tap here for location",
+    "hostsTitle": "Nimantrak",
+    "hostsNote": "Hosts",
+    "call": "Call {name}",
+    "hosts": [
+      {
+        "name": "Mr. Manish Jayantilal Patel",
+        "roles": [
+          "Builder"
+        ],
+        "family": [
+          "Mrs. Shilpa Manish Patel",
+          "Havan Manish Patel"
+        ],
+        "place": "Kharghar, Navi Mumbai",
+        "phone": "93217 80777"
+      },
+      {
+        "name": "Mr. Hitesh Jayantilal Patel",
+        "roles": [
+          "Corporator, Himmatnagar Nagarpalika",
+          "Chairman, CREDAI Sabarkantha"
+        ],
+        "family": [
+          "Mrs. Sushila Hitesh Patel",
+          "Saiyam Hitesh Patel",
+          "Sanskar Hitesh Patel"
+        ],
+        "place": "",
+        "phone": "99787 17777"
+      }
+    ],
+    "home": "Piplikampa, Himmatnagar"
   },
   "dates": {
     "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],

@@ -30,7 +30,6 @@
 .names { display: block; width: 100%; max-width: 27rem; height: auto; margin-inline: auto; overflow: visible; }
 .names-and { font: 760px "MonteCarlo", cursive; fill: #EBCF7C; }
 .spaced { margin-top: 1.1rem; }
-.still .spaced { margin-top: 2rem; }
 .cursive sup { font-size: .44em; line-height: 0; vertical-align: .82em; top: 0; margin-left: .06em; }
 .narrow { max-width: 17rem; margin-inline: auto; }
 @media (min-width: 700px) { .narrow { max-width: none; } }
@@ -85,13 +84,32 @@ html.reception:has(.film.is-waiting) { overflow: hidden; scrollbar-gutter: stabl
 .still-leaf.is-right { right: calc(var(--u) * -20); }
 .still-frame { position: absolute; inset: 4.75rem .75rem .75rem; border: 1px solid #D9B76E; outline: 1px solid rgb(217 183 110 / .4); outline-offset: -7px; border-radius: 1.25rem; pointer-events: none; }
 .still-words { position: relative; width: min(100%, 48rem); }
-.still-words .names { margin-block: 1.6rem 1.4rem; }
-.still .greeting { margin-bottom: 1rem; }
-.still-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
-.still-button { display: inline-flex; min-height: 3rem; align-items: center; gap: .55rem; padding-inline: 1.4rem; border: 1px solid #E3C06A; border-radius: 99px; color: #F5E48E; background: #075B65; cursor: pointer; line-height: 1.2; }
+.still-words { font-family: var(--font-display); font-size: clamp(1.2rem, 5vw, 1.5rem); font-weight: 600; font-variant-numeric: lining-nums; line-height: 1.4; color: #F6EBC8; text-wrap: balance; }
+.reception:lang(gu) .still-words { font-size: clamp(1.2rem, 4.8vw, 1.45rem); font-weight: 400; line-height: 1.5; }
+.still .greeting { margin: 1.2rem 0 .9rem; }
+.still .names { margin-block: 1.1rem; }
+.still-request { max-width: 34rem; margin: 1.5rem auto 0; }
+.lotus-ganesh { position: relative; width: 11rem; margin: 0 auto .6rem; }
+.lotus-ganesh svg { display: block; overflow: visible; fill: rgb(214 140 190 / .3); stroke: #E3C06A; stroke-width: 1.6; }
+.lotus-ganesh-figure { position: absolute; left: 50%; bottom: 8%; height: 72%; translate: -50%; background: #F8ECA6; }
+.still-plaques { display: grid; gap: 1.1rem; margin-block: 2rem 2.2rem; }
+.plaque { --cut: 1.1rem; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; padding: 1.5rem 1rem; isolation: isolate; }
+.plaque::before, .plaque::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.plaque::before { inset: 0; background: linear-gradient(115deg, #B98A2F, #F5E48E 30%, #C4953A 60%, #F3DF86); }
+.plaque::after { inset: 1.5px; background: #054A53; }
+a.plaque:hover::after { background: #065660; }
+.plaque-label { font-size: .85em; letter-spacing: .14em; text-transform: uppercase; color: #E3C06A; }
+.reception:lang(gu) .plaque-label { font-size: 1em; letter-spacing: 0; }
+.plaque-tap { display: inline-flex; align-items: center; gap: .4rem; margin-top: .55rem; padding: .3rem 1rem; border-radius: 99px; background: #E3C06A; color: #053F47; font-family: var(--font-body); font-size: 1.1rem; }
+.still-hosts { display: grid; gap: 1.6rem; margin-block: 1rem 1.2rem; }
+.host-name { font-size: 1.12em; color: #F5E48E; }
+.reception:lang(gu) .host-name { font-weight: 600; }
+.host-role { font-size: .88em; color: #E3C06A; }
+.host-phone { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .45rem; color: #F8ECA6; }
+.host-phone:hover { color: #fff; }
+@media (min-width: 760px) { .still-plaques, .still-hosts { grid-template-columns: 1fr 1fr; } }
+.still-button { margin-top: 1.8rem; font-family: var(--font-body); font-size: 1.2rem; font-weight: 400; display: inline-flex; min-height: 3rem; align-items: center; gap: .55rem; padding-inline: 1.4rem; border: 1px solid #E3C06A; border-radius: 99px; color: #F5E48E; background: #075B65; cursor: pointer; line-height: 1.2; }
 .still-button:hover { border-color: #F8ECA6; color: #fff; }
-.still-button.is-solid { background: #E3C06A; color: #053F47; font-weight: 600; }
-.still-button.is-solid:hover { background: #F5E48E; color: #053F47; }
 @media (min-aspect-ratio: 1/1) { .still { padding-bottom: calc(var(--u) * 48); } }
 /* Gujarati letters look smaller than capitals of the same size. */
 .reception:lang(gu) .gilt.big { font-size: clamp(1.6rem, 7vw, 2.4rem); }

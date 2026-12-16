@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import track from '../assets/music/background.mp3'
 
 const VOLUME = 0.55
 const FADE_SECONDS = 1.2
@@ -32,10 +31,10 @@ function loopOf(context, audio) {
 }
 
 /**
- * Background music. Browsers only allow sound after a tap, so the guest's first tap anywhere on the
+ * Background music: `track` is the address of the file. Browsers only allow sound after a tap, so the guest's first tap anywhere on the
  * page starts it. From then on only the button (`toggle`) turns it off and on.
  */
-export function useMusic() {
+export function useMusic(track) {
   const [playing, setPlaying] = useState(false)
   const wanted = useRef(false)
   const touched = useRef(false)
@@ -48,7 +47,7 @@ export function useMusic() {
       return response.arrayBuffer()
     })
     return download.current
-  }, [])
+  }, [track])
 
   // Have it ready for the first tap.
   useEffect(() => {

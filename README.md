@@ -32,10 +32,11 @@ Neither invitation links to or mentions the other. It has its own page (`recepti
 | To change | Edit |
 |---|---|
 | Wording, time and venue | `src/reception/en.json` and `gu.json` |
-| Date and directions | `src/reception/data.js` |
+| Date, directions and phone numbers to call | `src/reception/data.js` |
 | Scenes of the film: order, length; plants and when they grow and bloom | `SCENES` and `PLANTS` in `src/reception/ReceptionCover.jsx` |
 | Pond, rain, drips off the leaves | `src/reception/pond/pond.js` |
 | Colours and motion | `src/reception/reception.css` |
+| Music | `src/reception/background.mp3` (the supplied track with its quiet opening raised) |
 | Lotus artwork (single petals, so the flowers can open) | `src/reception/art/`, drawn by `scripts/lotus-art.mjs`; put together in `src/reception/pond/plants.js` |
 
 If the date, time or venue changes, also update the `noscript` text in `reception.html` and the preview picture.

@@ -31,8 +31,6 @@
 .names-and { font: 760px "MonteCarlo", cursive; fill: #EBCF7C; }
 .spaced { margin-top: 1.1rem; }
 .cursive sup { font-size: .44em; line-height: 0; vertical-align: .82em; top: 0; margin-left: .06em; }
-.narrow { max-width: 17rem; margin-inline: auto; }
-@media (min-width: 700px) { .narrow { max-width: none; } }
 .reception:lang(en) .greeting { font-size: clamp(2.3rem, 10.5vw, 3.9rem); padding: .1em .15em .2em; }
 .reception:lang(gu) .cursive:lang(gu) { font-family: "Rasa", serif; font-weight: 600; line-height: 1.4; }
 .reception:lang(gu) .cursive.big:lang(gu) { font-size: clamp(1.6rem, 7vw, 2.4rem); }

@@ -23,8 +23,8 @@ const PLANTS = [
 const SCENES = [
   { top: 44 },
   { ms: 7000, top: 47 },
-  { ms: 7600, top: 45 },
   { ms: 7200, top: 47 },
+  { ms: 7600, top: 45 },
   { ms: 7600, top: 45 },
   { ms: 7200, top: 46 },
   { top: 46 },
@@ -41,19 +41,19 @@ function Words({ scene, t, language, guestName }) {
       return (
         <>
           <Greeting text={guestName ? c.greeting : c.greetingFallback} name={guestName} />
-          <p className="gilt big later spaced">{c.families}</p>
+          <p className="gilt big later spaced">{c.invited}</p>
         </>
       )
     case 2:
-      return <Names />
-    case 3:
       return (
         <>
-          <p className="gilt late narrow">{c.before}</p>
+          {c.before && <p className="gilt big">{c.before}</p>}
           <p className="gilt huge">{c.event}</p>
           {c.after && <p className="gilt later spaced">{c.after}</p>}
         </>
       )
+    case 3:
+      return <Names />
     case 4:
       return (
         <>

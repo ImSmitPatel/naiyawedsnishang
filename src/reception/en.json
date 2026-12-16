@@ -11,8 +11,8 @@
   "invite": {
     "greeting": "Dear {name},",
     "greetingFallback": "Dear Guest,",
-    "families": "Together with their families",
-    "before": "invite you to celebrate their",
+    "invited": "You are cordially invited to",
+    "before": "celebrate",
     "event": "Wedding Reception",
     "eventName": "Wedding Reception",
     "after": "",

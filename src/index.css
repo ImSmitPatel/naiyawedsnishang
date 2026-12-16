@@ -132,7 +132,8 @@
 
   /* ---------- Invitation ---------- */
   .invite-card { position: relative; background: #fff; text-align: center; padding: 2.5rem 1.4rem 3rem; border: 1px solid var(--color-gold); outline: 1px solid rgb(217 183 110 / .6); outline-offset: -9px; border-radius: 1rem; text-wrap: balance; }
-  .greeting { @apply mt-6 mb-7 text-3xl leading-snug text-teal-dark; overflow-wrap: anywhere; }
+  .greeting { @apply mt-6 mb-7 text-3xl leading-snug text-teal-dark; }
+  .greeting-name { white-space: nowrap; }
   .invite-names { width: min(100%, 25rem); margin-inline: auto; color: var(--color-peacock); }
   .invite-names .names-weds { fill: var(--color-gold-dark); }
   .invite-couple-gu { padding-block: .25rem; color: var(--color-peacock); font-size: clamp(2.9rem, 2.3rem + 2.6vw, 4rem); font-weight: 600; line-height: 1.3; white-space: nowrap; }

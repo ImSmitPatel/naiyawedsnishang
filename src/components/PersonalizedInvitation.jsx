@@ -1,4 +1,5 @@
 import CoupleNames from './CoupleNames.jsx'
+import Greeting from './Greeting.jsx'
 import { CardArt, Toran } from './Ornaments.jsx'
 
 function Lines({ items }) {
@@ -8,7 +9,6 @@ function Lines({ items }) {
 /** `first`: straight after the cover, under the hanging toran. Otherwise it follows the blessings, which share its background. */
 export default function PersonalizedInvitation({ t, language, guestName, first }) {
   const c = t.invitation
-  const greeting = guestName ? c.greeting.replace('{name}', () => guestName) : c.greetingFallback
   return (
     <section id="invitation" aria-labelledby="invitation-title" className="section bg-mist pt-0!">
       {first && <Toran />}
@@ -26,7 +26,7 @@ export default function PersonalizedInvitation({ t, language, guestName, first }
           </div>
 
           <h2 id="invitation-title" className="section-title">{c.heading}</h2>
-          <p className="greeting">{greeting}</p>
+          <Greeting text={guestName ? c.greeting : c.greetingFallback} name={guestName} />
 
           <div className="space-y-5">
             <p>{c.opening}</p>

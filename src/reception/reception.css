@@ -89,9 +89,9 @@ html.reception:has(.film.is-waiting) { overflow: hidden; scrollbar-gutter: stabl
 .still .greeting { margin: 1.2rem 0 .9rem; }
 .still .names { margin-block: 1.1rem; }
 .still-request { max-width: 34rem; margin: 1.5rem auto 0; }
-.lotus-ganesh { position: relative; width: 11rem; margin: 0 auto .6rem; }
-.lotus-ganesh svg { display: block; overflow: visible; fill: rgb(214 140 190 / .3); stroke: #E3C06A; stroke-width: 1.6; }
-.lotus-ganesh-figure { position: absolute; left: 50%; bottom: 8%; height: 72%; translate: -50%; background: #F8ECA6; }
+.lotus-ganesh { position: relative; width: min(19rem, 100%); margin: -1rem auto .7rem; }
+.lotus-ganesh canvas { display: block; width: 100%; }
+.lotus-ganesh-figure { position: absolute; left: 50%; top: 45%; height: 40%; translate: -50% -50%; background: #FFF3BD; }
 .still-plaques { display: grid; gap: 1.1rem; margin-block: 2rem 2.2rem; }
 .plaque { --cut: 1.1rem; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; padding: 1.5rem 1rem; isolation: isolate; }
 .plaque::before, .plaque::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }

@@ -1,10 +1,10 @@
 import { MapPin, Phone, RotateCcw } from 'lucide-react'
 import Greeting from '../components/Greeting.jsx'
 import { HOST_PHONES, RECEPTION } from './data.js'
-import { CardArt } from '../components/Ornaments.jsx'
 import leafFold from './art/leaf-fold.webp'
 import leafWide from './art/leaf-wide.webp'
 import DateLine from './DateLine.jsx'
+import LotusGanesh from './LotusGanesh.jsx'
 import Names from './Names.jsx'
 import Pond from './pond/Pond.jsx'
 
@@ -14,20 +14,6 @@ const PLANTS = [
   { art: 'open', w: 44, r: 16, y: 0.64, depth: 0.4, lean: 2, bloom: [0.2, 1, 3, 26] },
   { art: 'full', w: 60, x: 26, y: 0.74, depth: 0.8, lean: 1, bloom: [0.2, 1, 1, 26] },
 ]
-
-/** Lord Ganesh seated in a lotus, as at the top of the reception card. */
-function LotusGanesh({ label }) {
-  return (
-    <div className="lotus-ganesh">
-      <svg viewBox="-130 -128 260 150" aria-hidden="true">
-        {[-78, 78, -52, 52, -27, 27, 0].map((a) => (
-          <path key={a} d="M0 0C-38-30-34-82 0-118 34-82 38-30 0 0Z" transform={`translate(${a * 0.22})rotate(${a})`} />
-        ))}
-      </svg>
-      <CardArt name="ganesh" label={label} className="lotus-ganesh-figure" />
-    </div>
-  )
-}
 
 /** Section 2: the same invitation, at rest beside the pond. */
 export default function ReceptionInvite({ t, language, guestName, onReplay }) {

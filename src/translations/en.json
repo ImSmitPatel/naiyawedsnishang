@@ -31,6 +31,13 @@
     "date": "on the auspicious day of Thursday, 11 February 2027.",
     "closing": "Your gracious presence and blessings will make this special occasion even more memorable. Do come with family."
   },
+  "countdown": {
+    "heading": "Counting Down to the Wedding",
+    "days": ["Day", "Days"],
+    "hours": ["Hour", "Hours"],
+    "minutes": ["Minute", "Minutes"],
+    "seconds": ["Second", "Seconds"]
+  },
   "events": {
     "heading": "Pre-Wedding Celebrations",
     "intro": "Three days of rituals, music and togetherness before the wedding.",

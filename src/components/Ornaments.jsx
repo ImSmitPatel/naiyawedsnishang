@@ -129,12 +129,12 @@ export function FallingFeathers() {
 
 const RING = Array.from({ length: 20 }, (_, i) => -171 + i * 18)
 
-/** A full circle of feathers around a disc, for the date medallions. */
-export function FeatherRing() {
+/** A full circle of feathers around a disc, for the date medallions. `lit`: the share of feathers (0 to 1) shown bright, clockwise from the top. */
+export function FeatherRing({ lit = 1 }) {
   return (
     <svg viewBox="-200 -200 400 400" aria-hidden="true">
-      {RING.map((angle) => (
-        <g key={angle} className="ring-feather" style={{ '--a': `${angle}deg` }}>
+      {RING.map((angle, i) => (
+        <g key={angle} className={`ring-feather ${(i + RING.length / 2) % RING.length < Math.ceil(lit * RING.length) ? '' : 'is-spent'}`} style={{ '--a': `${angle}deg` }}>
           <path d="M0-118V-150" stroke="#B98F3C" strokeWidth="2" />
           <g transform="translate(0 -162) scale(.76)"><Eye /></g>
         </g>
@@ -167,7 +167,7 @@ export function Toran() {
           <circle cx="22" cy="31" r="2.6" fill="#D9B76E" />
         </pattern>
       </defs>
-      <rect width="100%" height="36" fill={`url(#${id})`} />
+      <rect width="100%" height="35" fill={`url(#${id})`} />
     </svg>
   )
 }

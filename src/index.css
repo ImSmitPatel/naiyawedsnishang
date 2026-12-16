@@ -140,6 +140,27 @@
   .invite-sprig { display: none; position: absolute; bottom: 2.5rem; height: 17rem; color: var(--color-gold-dark); }
   @media (min-width: 900px) { .invite-card { padding: 3.5rem 8rem 4rem; } .invite-sprig { display: block; } }
 
+  /* ---------- Countdown ---------- */
+  .countdown { margin-top: 2.5rem; }
+  .countdown-title { @apply font-display text-gold text-balance; margin-top: 1.25rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem); line-height: 1.2; }
+  .countdown-title:lang(gu) { font-weight: 600; }
+  .count-units { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); justify-content: center; gap: 1rem clamp(.5rem, 4vw, 1.5rem); margin-top: 1.5rem; --eye-outer: #0A9196; }
+  @media (min-width: 640px) { .count-units { grid-template-columns: repeat(4, minmax(0, 14rem)); gap: clamp(.25rem, 1.5vw, 1.25rem); margin-top: 2rem; } }
+  .count-unit { position: relative; display: grid; place-items: center; aspect-ratio: 1; text-align: center; container-type: inline-size; }
+  .count-unit svg { position: absolute; inset: 0; }
+  .count-unit p { position: relative; line-height: 1.1; }
+  .count-number { @apply font-display text-gold; display: block; font-size: 24cqw; line-height: 1; font-variant-numeric: tabular-nums; }
+  .count-label { display: block; margin-top: .15em; font-size: max(.95rem, 9cqw); }
+  .count-unit .ring-feather { transition: opacity .6s; }
+  .count-unit .is-spent { opacity: .22; }
+  @media (prefers-reduced-motion: no-preference) {
+    .count-units:not(.is-seen) > * { opacity: 0; }
+    .count-units.is-seen > * { animation: bloom .8s cubic-bezier(.2, .8, .3, 1.1) backwards; }
+    .count-units.is-seen > *:nth-child(2) { animation-delay: .15s; }
+    .count-units.is-seen > *:nth-child(3) { animation-delay: .3s; }
+    .count-units.is-seen > *:nth-child(4) { animation-delay: .45s; }
+  }
+
   /* ---------- Pre-wedding days: the journey ---------- */
   .journey { max-width: 46rem; margin-inline: auto; }
   .journey-day + .journey-day { margin-top: 3.5rem; }

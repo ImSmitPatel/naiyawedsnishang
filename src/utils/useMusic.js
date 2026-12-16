@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import track from '../assets/music/background.mp3'
 
-const VOLUME = 0.45
+const VOLUME = 0.55
 const FADE_SECONDS = 1.2
 const BLEND_SECONDS = 1.5
 const QUIET = 0.01
@@ -55,9 +55,10 @@ export function useMusic() {
     fetchTrack().catch(() => (download.current = null))
   }, [fetchTrack])
 
-  const fadeTo = (volume) => {
+  const fadeTo = (volume, from) => {
     const { context, gain } = player.current
     gain.gain.cancelScheduledValues(context.currentTime)
+    if (from !== undefined) gain.gain.setValueAtTime(from, context.currentTime)
     gain.gain.setTargetAtTime(volume, context.currentTime, FADE_SECONDS / 3)
   }
 
@@ -114,10 +115,15 @@ export function useMusic() {
   // Silent while the guest is in another app or tab.
   useEffect(() => {
     const onChange = () => {
-      const context = player.current?.context
-      if (!context) return
-      if (document.hidden) context.suspend()
-      else if (wanted.current) context.resume()
+      if (!player.current) return
+      const { context } = player.current
+      if (document.hidden) {
+        context.suspend()
+      } else if (wanted.current) {
+        // Come back softly, not at full volume in the middle of a note.
+        fadeTo(VOLUME, 0)
+        context.resume()
+      }
     }
     document.addEventListener('visibilitychange', onChange)
     return () => {

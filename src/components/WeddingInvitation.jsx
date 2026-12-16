@@ -3,6 +3,7 @@ import { MapPin } from 'lucide-react'
 import { WEDDING_DAY } from '../data/wedding.js'
 import { dateParts, formatTime, sortByTime } from '../utils/dateUtils.js'
 import { IS_PDF } from '../utils/isPdf.js'
+import Countdown from './Countdown.jsx'
 import CoupleNames from './CoupleNames.jsx'
 import { CardArt, PeacockFan } from './Ornaments.jsx'
 import TailWag from './TailWag.jsx'
@@ -39,6 +40,8 @@ export default function WeddingInvitation({ t, language }) {
               <span className="sr-only">{t.events.venueLabel}: </span>
               {t.venues.names[WEDDING_DAY.venue]}
             </p>
+
+            {!IS_PDF && <Countdown t={t} language={language} />}
           </div>
         </article>
       </div>

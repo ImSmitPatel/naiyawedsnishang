@@ -29,4 +29,16 @@ export function dateParts(isoDate, language, t) {
   }
 }
 
+/** Whole days, hours, minutes and seconds from `now` to `target` (both in ms), or null once it has passed. */
+export function timeLeft(target, now) {
+  const seconds = Math.ceil((target - now) / 1000)
+  if (seconds <= 0) return null
+  return {
+    days: Math.floor(seconds / 86400),
+    hours: Math.floor(seconds / 3600) % 24,
+    minutes: Math.floor(seconds / 60) % 60,
+    seconds: seconds % 60,
+  }
+}
+
 export const sortByTime = (events) => [...events].sort((a, b) => a.time.localeCompare(b.time))

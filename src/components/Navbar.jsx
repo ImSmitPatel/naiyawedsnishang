@@ -4,7 +4,7 @@ import MusicButton from './MusicButton.jsx'
 import { CardArt } from './Ornaments.jsx'
 
 /** Top bar: monogram (back to the cover) music button and language switcher. */
-export default function Navbar({ t, language, slug, music, onLanguageChange }) {
+export default function Navbar({ t, language, slug, base, music, onLanguageChange }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function Navbar({ t, language, slug, music, onLanguageChange }) {
         </a>
         <div className="flex items-center gap-2">
           <MusicButton t={t} playing={music.playing} onToggle={music.toggle} />
-          <LanguageSwitcher t={t} language={language} slug={slug} onLanguageChange={onLanguageChange} />
+          <LanguageSwitcher t={t} language={language} slug={slug} base={base} onLanguageChange={onLanguageChange} />
         </div>
       </div>
     </header>

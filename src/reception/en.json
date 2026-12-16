@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Naiya & Nishang | Wedding Reception",
+    "description": "Naiya and Nishang invite you to celebrate their wedding reception on Friday, 12 February 2027 at 7 o'clock in the evening at Prakruti Party Plot, Himmatnagar, Gujarat.",
+    "preview": "Naiya and Nishang invite you to celebrate their wedding reception. Friday, 12 February 2027, 7 o'clock in the evening, Prakruti Party Plot, Himmatnagar."
+  },
+  "nav": { "language": "Choose language", "musicOn": "Play music", "musicOff": "Mute music" },
+  "couple": { "bride": "Naiya", "and": "and", "groom": "Nishang", "monogram": "N and N monogram" },
+  "cover": { "label": "Animated invitation", "tap": "Tap to open", "scroll": "View invitation" },
+  "invite": {
+    "greeting": "Dear {name},",
+    "greetingFallback": "Dear Guest,",
+    "families": "Together with their families",
+    "before": "invite you to celebrate their",
+    "event": "Wedding Reception",
+    "eventName": "Wedding Reception",
+    "after": "",
+    "time": "at 7 o'clock in the evening",
+    "venue": "Prakruti Party Plot",
+    "city": "Himmatnagar, Gujarat",
+    "directions": "Get directions",
+    "replay": "Replay animation"
+  },
+  "dates": {
+    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "february": "February"
+  }
+}

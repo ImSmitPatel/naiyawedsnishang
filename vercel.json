@@ -1,6 +1,10 @@
 {
   "framework": "vite",
   "rewrites": [
+    { "source": "/reception/gu", "destination": "/reception-gu.html" },
+    { "source": "/reception/gu/(.*)", "destination": "/reception-gu.html" },
+    { "source": "/reception", "destination": "/reception.html" },
+    { "source": "/reception/(.*)", "destination": "/reception.html" },
     { "source": "/gu", "destination": "/gu.html" },
     { "source": "/gu/(.*)", "destination": "/gu.html" },
     { "source": "/(s|d)/gu", "destination": "/gu.html" },

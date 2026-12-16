@@ -34,22 +34,27 @@ export function formatGuestName(slug) {
     .join(' ')
 }
 
-// Guest links are /{language}/{guest}.
-export const buildPath = (language, slug) => '/' + [language, slug].filter(Boolean).join('/')
+// Wedding links are /{language}/{guest}; reception links are /reception/{language}/{guest}.
+export const buildPath = (language, slug, base = '') => base + '/' + [language, slug].filter(Boolean).join('/')
 
 /**
  * /en/amit-patel   -> Amit Patel, in English
+ * /reception/gu/amit-patel -> the reception invitation (base '/reception'), in Gujarati
  * /s/en/amit-patel -> links shared earlier with an /s/ or /d/ prefix: same guest
  * /fr/amit-patel   -> unknown language: English, keeping the guest
  * /amit-patel      -> no language given: English, keeping the guest
  * /                -> English, no guest
  */
 export function parsePath(pathname) {
-  const segments = pathname.split('/').filter((s) => s && s !== 'index.html')
-  if (['s', 'd'].includes(segments[0]?.toLowerCase())) segments.shift()
+  const segments = pathname.split('/').filter((s) => s && !/^(index|reception)\.html$/.test(s))
+  let base = ''
+  if (segments[0]?.toLowerCase() === 'reception') {
+    segments.shift()
+    base = '/reception'
+  } else if (['s', 'd'].includes(segments[0]?.toLowerCase())) segments.shift()
   const prefix = segments[0]?.toLowerCase()
   const known = LANGUAGES.includes(prefix)
   const language = known ? prefix : DEFAULT_LANGUAGE
   const slug = (known ? segments[1] : (segments[1] ?? segments[0])) ?? ''
-  return { language, slug, guestName: formatGuestName(slug), path: buildPath(language, slug) }
+  return { language, slug, guestName: formatGuestName(slug), base, path: buildPath(language, slug, base) }
 }

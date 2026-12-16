@@ -1,0 +1,107 @@
+/* The reception invitation: the wedding's peacock blue, gold lettering, a lotus pond in the rain. Only loaded by reception.html. */
+.reception {
+  --color-gold: #E3C06A;
+  --gilt: linear-gradient(168deg, #C4953A 8%, #F5E48E 34%, #D2A548 56%, #F8ECA6 76%, #C3933A 96%);
+  /* Same unit as in pond/Pond.jsx. */
+  --u: min(1.22vw, .58svh);
+}
+.reception body { background: #075B65; color: #F3E6BC; }
+.reception :focus-visible { outline-color: #F8ECA6; }
+.reception #root { overflow-x: clip; }
+@media (min-aspect-ratio: 1/1) { .reception { --u: min(.6vw, .78svh); } }
+
+/* Words: the reception card's own pairing, flowing script with small spaced capitals. Gujarati has no such script. */
+.reception:lang(en) { --font-display: "Cormorant Garamond", Georgia, serif; }
+.gilt, .cursive, .reception .greeting { font-family: var(--font-display); color: #E3C06A; background: var(--gilt); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; text-wrap: balance; }
+.gilt { font-size: clamp(1rem, 4.25vw, 1.5rem); }
+.gilt.big { font-size: clamp(1.35rem, 6vw, 2.1rem); }
+.gilt.huge { font-size: clamp(1.9rem, 8.6vw, 3.5rem); line-height: 1.2; }
+.reception .greeting { margin: 0; font-size: clamp(1.6rem, 7.4vw, 2.7rem); letter-spacing: .03em; text-transform: none; }
+/* Gradient text is clipped per box, so the name must not become a box with its own colour. */
+.reception .greeting-name { background: inherit; -webkit-background-clip: text; background-clip: text; }
+.reception:lang(gu) .gilt { font-weight: 600; letter-spacing: .01em; line-height: 1.45; padding-top: .08em; }
+.reception:lang(gu) .gilt:not(.big, .huge, .date-day) { font-size: clamp(1.25rem, 5.4vw, 1.75rem); }
+.cursive, .reception:lang(en) .greeting { font-family: "MonteCarlo", "Rasa", cursive; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+.gilt, .cursive { font-variant-numeric: lining-nums; }
+/* Room for the script's long strokes, which a gradient would otherwise cut off at the edge of the line. */
+.cursive { padding: .12em .25em .22em; margin-block: -.12em -.22em; }
+.cursive.big { font-size: clamp(1.6rem, 8.4vw, 3.2rem); }
+.cursive.huge { font-size: clamp(2.9rem, 13vw, 5rem); line-height: 1.12; }
+.names { display: block; width: 100%; max-width: 27rem; height: auto; margin-inline: auto; overflow: visible; }
+.names-and { font: 760px "MonteCarlo", cursive; fill: #EBCF7C; }
+.spaced { margin-top: 1.1rem; }
+.still .spaced { margin-top: 2rem; }
+.cursive sup { font-size: .44em; line-height: 0; vertical-align: .82em; top: 0; margin-left: .06em; }
+.narrow { max-width: 17rem; margin-inline: auto; }
+@media (min-width: 700px) { .narrow { max-width: none; } }
+.reception:lang(en) .greeting { font-size: clamp(2.3rem, 10.5vw, 3.9rem); padding: .1em .15em .2em; }
+.reception:lang(gu) .cursive:lang(gu) { font-family: "Rasa", serif; font-weight: 600; line-height: 1.4; }
+.reception:lang(gu) .cursive.big:lang(gu) { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+.reception:lang(gu) .cursive.huge:lang(gu) { font-size: clamp(2.1rem, 9.6vw, 3.7rem); }
+
+/* ---------- Section 1: the film ---------- */
+html.reception:has(.film.is-waiting) { overflow: hidden; scrollbar-gutter: stable; }
+.film { position: relative; height: 100svh; min-height: 20rem; overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: radial-gradient(ellipse at 50% 42%, #087078, #075B65 52%, #04454E); }
+.film:focus { outline: none; }
+.is-waiting { touch-action: pinch-zoom; }
+.film::after, .still::before { content: ""; position: absolute; inset: 0; background: url("../assets/decorations/grain.svg"); opacity: .06; pointer-events: none; }
+.film-pond, .scene, .layer { position: absolute; inset: 0; pointer-events: none; }
+.film-pond { width: 100%; height: 100%; }
+.words { position: absolute; left: 50%; width: min(86vw, 48rem); translate: -50% -50%; text-align: center; }
+.cover-monogram { width: min(58vw, 34svh); margin-inline: auto; background: var(--gilt); }
+.words .names + .gilt { margin-top: 1.6rem; }
+.date-day { font-size: clamp(5rem, 24vw, 9rem) !important; line-height: 1.05 !important; letter-spacing: 0 !important; }
+
+/* The words creep nearer while a scene is up, then fly past as the next ones arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  .film .scene { animation: creep 9s linear both; }
+  .is-arriving .layer { animation: arrive 1.7s cubic-bezier(.12, .72, .18, 1) .95s both; will-change: transform, opacity; }
+  .is-arriving.is-first .layer { animation: appear 1.4s ease-out both; }
+  .film-pond { animation: appear 1.4s ease-out both; }
+  .is-leaving .layer { animation: depart 1.15s cubic-bezier(.6, .02, .9, .5) both; will-change: transform, opacity; }
+  .words .late { animation: rise .9s ease-out 1.8s both; }
+  .words .later { animation: rise .9s ease-out 2.4s both; }
+  .film-hint { animation: breathe 2.8s ease-in-out infinite; }
+  .film-next { animation: appear 1s 1.6s both; }
+  .film-next span::after { animation: drip 2.2s cubic-bezier(.5, .1, .4, 1) infinite; }
+}
+@keyframes creep { to { transform: scale(1.06); } }
+@keyframes arrive { from { transform: scale(3); opacity: 0; } 22% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes depart { 45% { opacity: 1; } 88% { opacity: 0; } to { transform: scale(3.5); opacity: 0; visibility: hidden; } }
+@keyframes drip { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+.film-open { position: absolute; inset: 0; cursor: pointer; display: block; width: 100%; }
+.film-open:focus-visible { outline-offset: -1rem; }
+.film-hint { position: absolute; inset: calc(44% + min(58vw, 34svh) * .42 + 1rem) 0 auto; color: #EBCF7C; letter-spacing: .06em; }
+.film-next { position: absolute; z-index: 1; left: 50%; bottom: .6rem; translate: -50%; display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .4rem 1.1rem; white-space: nowrap; border-radius: 1.2rem; background: rgb(3 47 54 / .72); color: #F8ECA6; font-size: 1.1rem; line-height: 1.3; }
+.film-next span { width: 1.5px; height: 1.3rem; overflow: hidden; background: rgb(248 236 166 / .35); }
+.film-next span::after { content: ""; display: block; height: 100%; background: #F8ECA6; }
+
+/* ---------- Section 2: the still invitation ---------- */
+.still { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100svh; padding: 8.5rem 1.5rem calc(var(--u) * 96); overflow: hidden; text-align: center; background: linear-gradient(#04454E, #075B65 16%, #065660); }
+.still-pond { position: absolute; inset: auto 0 0; width: 100%; height: calc(var(--u) * 104); }
+.still-leaf { position: absolute; top: calc(var(--u) * 3); width: calc(var(--u) * 50); max-width: none; }
+.still-leaf.is-left { left: calc(var(--u) * -24); rotate: 14deg; }
+.still-leaf.is-right { right: calc(var(--u) * -20); }
+.still-frame { position: absolute; inset: 4.75rem .75rem .75rem; border: 1px solid #D9B76E; outline: 1px solid rgb(217 183 110 / .4); outline-offset: -7px; border-radius: 1.25rem; pointer-events: none; }
+.still-words { position: relative; width: min(100%, 48rem); }
+.still-words .names { margin-block: 1.6rem 1.4rem; }
+.still .greeting { margin-bottom: 1rem; }
+.still-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
+.still-button { display: inline-flex; min-height: 3rem; align-items: center; gap: .55rem; padding-inline: 1.4rem; border: 1px solid #E3C06A; border-radius: 99px; color: #F5E48E; background: #075B65; cursor: pointer; line-height: 1.2; }
+.still-button:hover { border-color: #F8ECA6; color: #fff; }
+.still-button.is-solid { background: #E3C06A; color: #053F47; font-weight: 600; }
+.still-button.is-solid:hover { background: #F5E48E; color: #053F47; }
+@media (min-aspect-ratio: 1/1) { .still { padding-bottom: calc(var(--u) * 48); } }
+/* Gujarati letters look smaller than capitals of the same size. */
+.reception:lang(gu) .gilt.big { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+.reception:lang(gu) .gilt.huge { font-size: clamp(2.1rem, 9.6vw, 3.7rem); }
+/* Short screens: small phones, and phones held sideways. */
+/* The words stay between the hanging leaves and the lotuses. */
+@media (max-height: 830px) and (max-aspect-ratio: 1/1) { .words { scale: .9; } }
+@media (max-height: 760px) and (max-aspect-ratio: 1/1) { .words { scale: .82; } }
+@media (max-height: 600px) { .words { scale: .72; } }
+@media (max-height: 480px) { .words { scale: .58; top: 42% !important; margin-top: 0; } .film-next span { display: none; } .is-first .words { scale: 1; top: 40% !important; } .film-hint { top: calc(40% + 34svh * .42 + 1rem); } }
+@media (prefers-reduced-motion: reduce) { .is-leaving { display: none; } }
+.reception:lang(gu) .words .cursive:lang(gu) { line-height: 1.12 !important; }
+.reception:lang(gu) .words .date-day:lang(gu) { margin-block: -.2em -.1em; }

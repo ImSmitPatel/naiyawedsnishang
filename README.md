@@ -23,6 +23,23 @@ The website has one version. Links are `https://naiyawedsnishang.vercel.app/{lan
 - Links in an older form (`/s/en/amit-patel`, `/d/en/amit-patel`) open the same website with the guest kept.
   An unknown language falls back to English.
 
+## Reception invitation
+
+A separate invitation at `/reception/{language}/{guest-name}`, for example `/reception/en/amit-patel`.
+Neither invitation links to or mentions the other. It has its own page (`reception.html`), link preview
+(`public/link-preview-reception.jpg`) and code (`src/reception/`):
+
+| To change | Edit |
+|---|---|
+| Wording, time and venue | `src/reception/en.json` and `gu.json` |
+| Date and directions | `src/reception/data.js` |
+| Scenes of the film: order, length; plants and when they grow and bloom | `SCENES` and `PLANTS` in `src/reception/ReceptionCover.jsx` |
+| Pond, rain, drips off the leaves | `src/reception/pond/pond.js` |
+| Colours and motion | `src/reception/reception.css` |
+| Lotus artwork (single petals, so the flowers can open) | `src/reception/art/`, drawn by `scripts/lotus-art.mjs`; put together in `src/reception/pond/plants.js` |
+
+If the date, time or venue changes, also update the `noscript` text in `reception.html` and the preview picture.
+
 ## Detailed PDFs
 
 The PDF is the detailed version: the website plus the extended family names.

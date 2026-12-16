@@ -5,7 +5,7 @@ const OPTIONS = [
   { code: 'gu', label: 'ગુજરાતી' },
 ]
 
-export default function LanguageSwitcher({ t, language, slug, onLanguageChange }) {
+export default function LanguageSwitcher({ t, language, slug, base, onLanguageChange }) {
   return (
     <div role="group" aria-label={t.nav.language} className="flex rounded-full border border-gold/70 bg-peacock-deep/85 p-0.5">
       {OPTIONS.map(({ code, label }) => {
@@ -13,7 +13,7 @@ export default function LanguageSwitcher({ t, language, slug, onLanguageChange }
         return (
           <a
             key={code}
-            href={buildPath(code, slug)}
+            href={buildPath(code, slug, base)}
             lang={code}
             hrefLang={code}
             aria-current={active ? 'true' : undefined}

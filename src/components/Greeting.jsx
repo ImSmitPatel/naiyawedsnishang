@@ -20,8 +20,10 @@ export default function Greeting({ text, name }) {
       p.style.fontSize = ''
       p.style.whiteSpace = 'nowrap'
       const size = parseFloat(getComputedStyle(p).fontSize)
+      // Measured sizes include any zoom the greeting is animated with; the font size must not.
+      const zoom = p.getBoundingClientRect().width / p.offsetWidth || 1
       // A hair narrower than the line, so rounding never causes a wrap.
-      const sizeFor = (textWidth) => Math.min(size, (size * (width - 2)) / textWidth)
+      const sizeFor = (textWidth) => Math.min(size, (size * (width - 2) * zoom) / textWidth)
       const range = document.createRange()
       range.selectNodeContents(p)
       const together = sizeFor(range.getBoundingClientRect().width)

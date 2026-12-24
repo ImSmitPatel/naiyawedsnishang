@@ -128,7 +128,8 @@
   }
   .scroll-line svg { animation: glide 2.2s cubic-bezier(.5, .1, .4, 1) infinite; }
 
-  .toran { display: block; width: 100vw; height: 36px; margin-inline: calc(50% - 50vw); }
+  /* Reaches across .section's side padding. Not 100vw, which would include the scrollbar and make the page slide sideways. */
+  .toran { @apply -mx-4 w-[calc(100%+2rem)] md:-mx-6 md:w-[calc(100%+3rem)]; display: block; max-width: none; height: 36px; }
 
   /* ---------- Invitation ---------- */
   .invite-card { position: relative; background: #fff; text-align: center; padding: 2.5rem 1.4rem 3rem; border: 1px solid var(--color-gold); outline: 1px solid rgb(217 183 110 / .6); outline-offset: -9px; border-radius: 1rem; text-wrap: balance; }

@@ -11,15 +11,15 @@ const unit = () => {
  * The lotus pond. The same `plants` stay throughout. `take` is 0 until the film starts and goes up by one
  * each time it plays; 'end' shows everything fully grown. A new `scene` only stirs the gold dust.
  */
-export default function Pond({ plants, take, scene, horizon, rain, dust, className }) {
+export default function Pond({ plants, pads, take, scene, horizon, rain, dust, className }) {
   const canvas = useRef(null)
   const pond = useRef(null)
 
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    pond.current = startPond(canvas.current, { plants, horizon, rain, dust, still, unit })
+    pond.current = startPond(canvas.current, { plants, pads, horizon, rain, dust, still, unit })
     return () => pond.current.stop()
-  }, [plants, horizon, rain, dust])
+  }, [plants, pads, horizon, rain, dust])
 
   useEffect(() => {
     if (take === 'end') pond.current.finish()

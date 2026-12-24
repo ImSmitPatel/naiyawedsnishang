@@ -1,4 +1,5 @@
 import { MapPin, Phone, RotateCcw } from 'lucide-react'
+import Credit from '../components/Credit.jsx'
 import Greeting from '../components/Greeting.jsx'
 import { HOST_PHONES, RECEPTION } from './data.js'
 import leafFold from './art/leaf-fold.webp'
@@ -12,7 +13,12 @@ const PLANTS = [
   { art: 'fold', w: 50, r: 4, y: 0.3, depth: 0.1 },
   { art: 'wide', w: 48, x: 5, y: 0.36, depth: 0.12, lean: 2 },
   { art: 'open', w: 44, r: 16, y: 0.64, depth: 0.4, lean: 2, bloom: [0.2, 1, 3, 26] },
-  { art: 'full', w: 60, x: 26, y: 0.74, depth: 0.8, lean: 1, bloom: [0.2, 1, 1, 26] },
+  { art: 'full', w: 60, x: 26, y: 0.7, depth: 0.58, lean: 1, bloom: [0.2, 1, 1, 26] },
+]
+
+// Floating leaves, kept off the foot of the pond, where the credit is.
+const PADS = [
+  { x: 0.1, d: 0.3, w: 17 }, { x: 0.82, d: 0.16, w: 13 }, { x: 0.62, d: 0.46, w: 21 }, { x: 0.3, d: 0.6, w: 23 }, { x: 0.98, d: 0.6, w: 22 },
 ]
 
 /** Section 2: the same invitation, at rest beside the pond. */
@@ -20,7 +26,7 @@ export default function ReceptionInvite({ t, language, guestName, onReplay }) {
   const c = t.still
   return (
     <section id="invite" aria-labelledby="invite-title" className="still">
-      <Pond className="still-pond" plants={PLANTS} take={1} horizon={0.62} rain={0} dust={0} />
+      <Pond className="still-pond" plants={PLANTS} pads={PADS} take={1} horizon={0.62} rain={0} dust={0} />
       <img src={leafWide} alt="" className="still-leaf is-left" />
       <img src={leafFold} alt="" className="still-leaf is-right" />
       <div className="still-frame" aria-hidden="true" />
@@ -73,6 +79,7 @@ export default function ReceptionInvite({ t, language, guestName, onReplay }) {
           <RotateCcw size={18} aria-hidden="true" /> {t.invite.replay}
         </button>
       </div>
+      <Credit />
     </section>
   )
 }

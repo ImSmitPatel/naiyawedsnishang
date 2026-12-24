@@ -9,6 +9,11 @@ const ease = (k) => k * k * (3 - 2 * k)
 const within = (k) => Math.min(1, Math.max(0, k))
 const between = (a, b) => a + (b - a) * Math.random()
 
+// Leaves lying on the water: x across the width, d how near (0 to 1), w their width in units.
+const PADS = [
+  { x: 0.1, d: 0.3, w: 17 }, { x: 0.82, d: 0.16, w: 13 }, { x: 0.6, d: 0.62, w: 21 }, { x: 0.3, d: 0.85, w: 25 }, { x: 0.97, d: 0.7, w: 24 },
+]
+
 /**
  * options:
  *   horizon  top of the water, as a share of the height
@@ -29,7 +34,7 @@ const between = (a, b) => a + (b - a) * Math.random()
  *   bloom  [from, to, start, seconds]: how far a lotus is open, 0 to 1
  * Times are in seconds after play().
  */
-export function startPond(canvas, { horizon = 0.78, rain = 1, dust = 120, still = false, unit, plants: specs }) {
+export function startPond(canvas, { horizon = 0.78, rain = 1, dust = 120, still = false, unit, plants: specs, pads = PADS }) {
   const c = canvas.getContext('2d')
   const mirror = document.createElement('canvas')
   const m = mirror.getContext('2d')
@@ -59,10 +64,6 @@ export function startPond(canvas, { horizon = 0.78, rain = 1, dust = 120, still 
   }))
   const streaks = []
   const glints = Array.from({ length: 46 }, () => ({ x: Math.random(), d: Math.random() ** 0.8, w: between(0.4, 1), beat: between(0, 6.3), pace: between(0.5, 1.3) }))
-  const pads = [
-    { x: 0.1, d: 0.3, w: 17 }, { x: 0.82, d: 0.16, w: 13 }, { x: 0.6, d: 0.62, w: 21 }, { x: 0.3, d: 0.85, w: 25 }, { x: 0.97, d: 0.7, w: 24 },
-  ]
-
   const waterY = (depth) => top + (height - top) * depth
   const ring = (x, y, size) => {
     if (rings.length < 70) rings.push({ x, y, size, at: clock })

@@ -9,6 +9,7 @@ const seeded = (seed) => () => {
 /**
  * Scatters lily pads and lotuses over a pond of w × h pixels, leaving open water of
  * half-size clear.x × clear.y around the centre (an ellipse, or nearly a rectangle if clear.square).
+ * clear.foot, if given, also keeps a strip of half-width x and height y open at the bottom centre.
  * Returns pads (some carrying a flower) and loose flowers: { x, y, r, turn, kind, flower? }.
  */
 export function layoutPond(w, h, clear) {
@@ -17,6 +18,8 @@ export function layoutPond(w, h, clear) {
   const unit = Math.sqrt(w * h)
   const items = []
   const fits = (x, y, r, gap) => {
+    const { foot } = clear
+    if (foot && Math.abs(x - w / 2) < foot.x + r * 1.1 && y > h - foot.y - r * 1.1) return false
     const dx = (x - w / 2) / (clear.x + r)
     const dy = (y - h / 2) / (clear.y + r)
     const power = clear.square ? 5 : 2

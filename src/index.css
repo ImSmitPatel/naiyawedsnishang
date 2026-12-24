@@ -258,6 +258,8 @@
   .family-hosts { padding: 2rem 1.25rem; background: #fff; border: 1px solid var(--color-gold); border-radius: 1rem; }
 
   /* ---------- Footer ---------- */
+  .credit { position: absolute; left: 50%; bottom: calc(.6rem + env(safe-area-inset-bottom)); translate: -50%; white-space: nowrap; font-size: .875rem; line-height: 1.4; color: rgb(255 255 255 / .88); text-shadow: 0 1px 3px #02262c, 0 0 10px #02262c; }
+  .credit a { display: inline-block; padding-block: .35rem; color: var(--color-gold); }
   .pond-footer { position: relative; display: grid; place-items: center; min-height: clamp(35rem, 62svh, 44rem); border-top: 2px solid var(--color-gold); }
   .pond-footer .footer-text { position: relative; text-wrap: balance; text-shadow: 0 1px 4px #02262c, 0 0 16px #02262c; }
   .pond-footer .card-art { filter: drop-shadow(0 2px 4px rgb(2 32 38 / .7)); }
